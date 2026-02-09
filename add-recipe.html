@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a Recipe - RecipeHub</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 64px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .logo {
+            font-family: 'Georgia', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            white-space: nowrap;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 560px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            color: #999;
+            width: 18px;
+            height: 18px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 14px 10px 44px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            background-color: #fafafa;
+        }
+
+        .search-bar input:focus {
+            border-color: #d4a5a5;
+            background-color: #fff;
+        }
+
+        .search-bar input::placeholder {
+            color: #999;
+        }
+
+        .add-recipe-btn {
+            background-color: #d4a5a5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .add-recipe-btn:hover {
+            background-color: #c89393;
+        }
+
+        /* Back Button */
+        .back-button {
+            background-color: #fff;
+            padding: 12px 64px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            color: #333;
+        }
+
+        .back-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Add Recipe Container */
+        .add-recipe-container {
+            background-color: #f8f8f8;
+            min-height: calc(100vh - 61px);
+            padding: 40px 64px 60px 64px;
+        }
+
+        .add-recipe-card {
+            max-width: 920px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 48px 56px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Form Header */
+        .form-header {
+            margin-bottom: 32px;
+        }
+
+        .form-header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 6px;
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: #999;
+            line-height: 1.5;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 8px;
+            font-family: 'Georgia', serif;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #2d2d2d;
+            outline: none;
+            transition: border-color 0.2s;
+            background-color: #fafafa;
+        }
+
+        .form-input:focus {
+            border-color: #d4a5a5;
+            background-color: #fff;
+        }
+
+        .form-input::placeholder {
+            color: #aaa;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #2d2d2d;
+            outline: none;
+            transition: border-color 0.2s;
+            background-color: #fafafa;
+            resize: vertical;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+        }
+
+        .form-textarea:focus {
+            border-color: #d4a5a5;
+            background-color: #fff;
+        }
+
+        .form-textarea::placeholder {
+            color: #aaa;
+        }
+
+        /* Image Upload */
+        .image-upload-box {
+            border: 2px dashed #e0e0e0;
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            margin-bottom: 10px;
+            background-color: #fafafa;
+        }
+
+        .image-upload-box:hover {
+            border-color: #d4a5a5;
+        }
+
+        .upload-icon {
+            color: #999;
+            margin-bottom: 6px;
+        }
+
+        .upload-text {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .image-url-input {
+            margin-top: 10px;
+        }
+
+        /* Form Sections */
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-family: 'Georgia', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 16px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        /* Form Rows */
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .half-width {
+            flex: 1;
+            margin-bottom: 0 !important;
+        }
+
+        /* Button Groups */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pill-button {
+            padding: 7px 18px;
+            border: 1px solid #e0e0e0;
+            background: #fafafa;
+            border-radius: 16px;
+            font-size: 13px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pill-button:hover {
+            border-color: #d4a5a5;
+            background-color: #fff;
+        }
+
+        .pill-button.active {
+            background-color: #d4a5a5;
+            color: white;
+            border-color: #d4a5a5;
+        }
+
+        /* Add Button */
+        .add-button {
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px 8px;
+            transition: color 0.2s;
+        }
+
+        .add-button:hover {
+            color: #d4a5a5;
+        }
+
+        /* Ingredients and Instructions */
+        .ingredient-input,
+        .instruction-textarea {
+            margin-bottom: 10px;
+        }
+
+        .ingredient-input:last-child,
+        .instruction-textarea:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Action Buttons */
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 40px;
+            padding-top: 28px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 13px 32px;
+            background-color: #d4a5a5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #c89393;
+        }
+
+        .btn-secondary {
+            padding: 13px 28px;
+            background-color: white;
+            color: #666;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #d4a5a5;
+            color: #d4a5a5;
+        }
+
+        .btn-text {
+            padding: 13px 20px;
+            background: none;
+            color: #666;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .btn-text:hover {
+            color: #d4a5a5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .add-recipe-container {
+                padding: 24px;
+            }
+
+            .add-recipe-card {
+                padding: 32px 24px;
+            }
+
+            .form-header h1 {
+                font-size: 26px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .half-width {
+                margin-bottom: 20px !important;
+            }
+
+            .half-width:last-child {
+                margin-bottom: 0 !important;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+            }
+
+            .nav-container {
+                padding: 0 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">RecipeHub</div>
+            <div class="search-bar">
+                <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="9" r="7"></circle>
+                    <path d="M14 14l5 5"></path>
+                </svg>
+                <input type="text" placeholder="Search recipes, ingredients, cuisines...">
+            </div>
+            <button class="add-recipe-btn" onclick="window.location.href='index.html'">+Add Recipes</button>
+        </div>
+    </nav>
+
+    <!-- Back Button -->
+    <div class="back-button">
+        <a href="index.html" class="back-btn">
+            <svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Back
+        </a>
+    </div>
+
+    <!-- Add Recipe Form -->
+    <div class="add-recipe-container">
+        <div class="add-recipe-card">
+            <div class="form-header">
+                <h1>Add a Recipe</h1>
+                <p class="form-subtitle">Help others discover your favorite dishes by sharing your recipe with the community</p>
+            </div>
+
+            <form id="addRecipeForm">
+                <!-- Recipe Title -->
+                <div class="form-group">
+                    <label class="form-label">Recipe Title*</label>
+                    <input type="text" class="form-input" placeholder="e.g., Grandma's Chocolate Chip Cookies" required>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label class="form-label">Description*</label>
+                    <textarea class="form-textarea" placeholder="Tell us about this recipe..." rows="4" required></textarea>
+                </div>
+
+                <!-- Cover Image -->
+                <div class="form-group">
+                    <label class="form-label">Cover Image</label>
+                    <div class="image-upload-box" id="imageUploadBox">
+                        <svg class="upload-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p class="upload-text">OR Upload an image or paste a URL</p>
+                        <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                    </div>
+                    <input type="text" class="form-input image-url-input" placeholder="Image URL (optional)">
+                </div>
+
+                <!-- Recipe Details -->
+                <div class="form-section">
+                    <h2 class="section-title">Recipe Details</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group half-width">
+                            <label class="form-label">Prep Time (minutes)*</label>
+                            <input type="number" class="form-input" placeholder="15" required>
+                        </div>
+                        <div class="form-group half-width">
+                            <label class="form-label">Cook Time (minutes)*</label>
+                            <input type="number" class="form-input" placeholder="30" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half-width">
+                            <label class="form-label">Servings*</label>
+                            <input type="number" class="form-input" placeholder="4" required>
+                        </div>
+                        <div class="form-group half-width">
+                            <label class="form-label">Difficulty*</label>
+                            <div class="button-group">
+                                <button type="button" class="pill-button" data-value="Easy">Easy</button>
+                                <button type="button" class="pill-button" data-value="Medium">Medium</button>
+                                <button type="button" class="pill-button" data-value="Hard">Hard</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half-width">
+                            <label class="form-label">Cuisine Type*</label>
+                            <input type="text" class="form-input" placeholder="e.g., Italian, Mexican, Asian" required>
+                        </div>
+                        <div class="form-group half-width">
+                            <label class="form-label">Dietary Preferences</label>
+                            <div class="button-group">
+                                <button type="button" class="pill-button" data-value="Vegetarian">Vegetarian</button>
+                                <button type="button" class="pill-button" data-value="Vegan">Vegan</button>
+                                <button type="button" class="pill-button" data-value="Gluten-Free">Gluten-Free</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ingredients -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Ingredients*</h2>
+                        <button type="button" class="add-button" id="addIngredientBtn">+ Add Item</button>
+                    </div>
+                    <div id="ingredientsList">
+                        <input type="text" class="form-input ingredient-input" placeholder="Ingredient 1">
+                    </div>
+                </div>
+
+                <!-- Instructions -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Instructions*</h2>
+                        <button type="button" class="add-button" id="addStepBtn">+ Add Step</button>
+                    </div>
+                    <div id="instructionsList">
+                        <textarea class="form-textarea instruction-textarea" placeholder="Step 1" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <!-- Chef's Tips -->
+                <div class="form-group">
+                    <label class="form-label">Chef's Tips (optional)</label>
+                    <textarea class="form-textarea" placeholder="Share any helpful tips or variations..." rows="3"></textarea>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Publish Recipe</button>
+                    <button type="button" class="btn-secondary" id="saveDraftBtn">Save Draft</button>
+                    <button type="button" class="btn-text" id="deleteBtn">Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Pill Button Selection
+            const pillButtons = document.querySelectorAll('.pill-button');
+            
+            pillButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const group = this.parentElement;
+                    const isMultiSelect = this.closest('.form-group').querySelector('label').textContent.includes('Dietary');
+                    
+                    if (isMultiSelect) {
+                        this.classList.toggle('active');
+                    } else {
+                        group.querySelectorAll('.pill-button').forEach(btn => {
+                            btn.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                });
+            });
+
+            // Image Upload Box Click
+            const imageUploadBox = document.getElementById('imageUploadBox');
+            const imageUpload = document.getElementById('imageUpload');
+            
+            imageUploadBox.addEventListener('click', function() {
+                imageUpload.click();
+            });
+
+            imageUpload.addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    const file = e.target.files[0];
+                    const fileName = file.name;
+                    
+                    // Create a FileReader to convert image to base64
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        // Store the base64 image data
+                        imageUpload.dataset.imageData = event.target.result;
+                        imageUploadBox.querySelector('.upload-text').textContent = `Selected: ${fileName}`;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Add Ingredient Button
+            const addIngredientBtn = document.getElementById('addIngredientBtn');
+            const ingredientsList = document.getElementById('ingredientsList');
+            let ingredientCount = 1;
+
+            addIngredientBtn.addEventListener('click', function() {
+                ingredientCount++;
+                const newIngredient = document.createElement('input');
+                newIngredient.type = 'text';
+                newIngredient.className = 'form-input ingredient-input';
+                newIngredient.placeholder = `Ingredient ${ingredientCount}`;
+                ingredientsList.appendChild(newIngredient);
+            });
+
+            // Add Instruction Step Button
+            const addStepBtn = document.getElementById('addStepBtn');
+            const instructionsList = document.getElementById('instructionsList');
+            let stepCount = 1;
+
+            addStepBtn.addEventListener('click', function() {
+                stepCount++;
+                const newStep = document.createElement('textarea');
+                newStep.className = 'form-textarea instruction-textarea';
+                newStep.placeholder = `Step ${stepCount}`;
+                newStep.rows = 3;
+                instructionsList.appendChild(newStep);
+            });
+
+            // Form Submission
+            const form = document.getElementById('addRecipeForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const title = form.querySelector('input[placeholder*="Grandma"]').value;
+                const description = form.querySelector('textarea[placeholder*="Tell us"]').value;
+                
+                // Get image - prioritize uploaded file, then URL, then default
+                let imageUrl;
+                if (imageUpload.dataset.imageData) {
+                    imageUrl = imageUpload.dataset.imageData; // Use uploaded image as base64
+                } else if (form.querySelector('.image-url-input').value) {
+                    imageUrl = form.querySelector('.image-url-input').value; // Use provided URL
+                } else {
+                    imageUrl = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop'; // Default food image
+                }
+                
+                const prepTime = form.querySelector('input[placeholder="15"]').value;
+                const cookTime = form.querySelector('input[placeholder="30"]').value;
+                const servings = form.querySelector('input[placeholder="4"]').value;
+                const difficulty = document.querySelector('.pill-button.active[data-value]')?.dataset.value || 'Easy';
+                const cuisineType = form.querySelector('input[placeholder*="Italian"]').value;
+                
+                // Calculate total time
+                const totalTime = parseInt(prepTime) + parseInt(cookTime);
+                
+                // Create new recipe object
+                const newRecipe = {
+                    id: Date.now(), // Use timestamp as unique ID
+                    title: title,
+                    image: imageUrl,
+                    time: totalTime + ' min',
+                    servings: parseInt(servings),
+                    difficulty: difficulty,
+                    description: description,
+                    prepTime: prepTime,
+                    cookTime: cookTime,
+                    cuisineType: cuisineType,
+                    author: 'You', // We can add user names later
+                    dietaryPreferences: Array.from(document.querySelectorAll('.pill-button.active'))
+                        .filter(btn => ['Vegetarian', 'Vegan', 'Gluten-Free'].includes(btn.dataset.value))
+                        .map(btn => btn.dataset.value),
+                    ingredients: Array.from(ingredientsList.querySelectorAll('.ingredient-input'))
+                        .map(input => input.value)
+                        .filter(val => val.trim() !== ''),
+                    instructions: Array.from(instructionsList.querySelectorAll('.instruction-textarea'))
+                        .map(textarea => textarea.value)
+                        .filter(val => val.trim() !== ''),
+                    chefsTips: form.querySelector('textarea[placeholder*="helpful tips"]').value,
+                };
+
+                // Load existing recipes from localStorage
+                let recipes = JSON.parse(localStorage.getItem('recipes') || '[]');
+                
+                // Add new recipe to the beginning of the array (so it shows first)
+                recipes.unshift(newRecipe);
+                
+                // Save back to localStorage
+                localStorage.setItem('recipes', JSON.stringify(recipes));
+                
+                // Show success message and redirect
+                alert('Recipe published successfully! Redirecting to homepage...');
+                window.location.href = 'index.html';
+            });
+
+            // Save Draft Button
+            const saveDraftBtn = document.getElementById('saveDraftBtn');
+            saveDraftBtn.addEventListener('click', function() {
+                alert('Draft saved!');
+            });
+
+            // Delete Button
+            const deleteBtn = document.getElementById('deleteBtn');
+            deleteBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to delete this recipe?')) {
+                    form.reset();
+                    ingredientsList.innerHTML = '<input type="text" class="form-input ingredient-input" placeholder="Ingredient 1">';
+                    instructionsList.innerHTML = '<textarea class="form-textarea instruction-textarea" placeholder="Step 1" rows="3"></textarea>';
+                    ingredientCount = 1;
+                    stepCount = 1;
+                    document.querySelectorAll('.pill-button.active').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    alert('Recipe deleted!');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

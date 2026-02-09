@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Detail - RecipeHub</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 64px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .logo {
+            font-family: 'Georgia', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 560px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            color: #999;
+            width: 18px;
+            height: 18px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 14px 10px 44px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            background-color: #fafafa;
+        }
+
+        .search-bar input:focus {
+            border-color: #d4a5a5;
+            background-color: #fff;
+        }
+
+        .search-bar input::placeholder {
+            color: #999;
+        }
+
+        .add-recipe-btn {
+            background-color: #d4a5a5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .add-recipe-btn:hover {
+            background-color: #c89393;
+        }
+
+        /* Back Button */
+        .back-button {
+            background-color: #fff;
+            padding: 12px 64px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            color: #333;
+        }
+
+        .back-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Hero Image */
+        .recipe-hero {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        /* Recipe Content */
+        .recipe-container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 64px 80px 64px;
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: 12px;
+            padding: 48px 56px;
+            margin-top: -40px;
+            position: relative;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Recipe Header */
+        .recipe-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .recipe-title {
+            font-family: 'Georgia', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #2d2d2d;
+            flex: 1;
+        }
+
+        .bookmark-icon {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            color: #666;
+            flex-shrink: 0;
+            margin-left: 20px;
+        }
+
+        .recipe-author {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 16px;
+        }
+
+        .recipe-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        /* Recipe Meta Info */
+        .recipe-meta {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 24px;
+            padding: 28px 0;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+            margin-bottom: 40px;
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-icon {
+            width: 20px;
+            height: 20px;
+            color: #666;
+            margin: 0 auto 8px;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            font-size: 14px;
+            color: #2d2d2d;
+            font-weight: 500;
+        }
+
+        /* Sections */
+        .recipe-section {
+            margin-bottom: 36px;
+        }
+
+        .section-title {
+            font-family: 'Georgia', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 20px;
+        }
+
+        /* Ingredients List */
+        .ingredients-list {
+            list-style: none;
+        }
+
+        .ingredients-list li {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.8;
+            padding-left: 24px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .ingredients-list li:before {
+            content: "•";
+            position: absolute;
+            left: 8px;
+            color: #d4a5a5;
+            font-weight: bold;
+        }
+
+        /* Instructions List */
+        .instructions-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .instructions-list li {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.7;
+            padding-left: 32px;
+            position: relative;
+            margin-bottom: 16px;
+            counter-increment: step-counter;
+        }
+
+        .instructions-list li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        /* Chef's Tips */
+        .chefs-tips {
+            background-color: #f9f7f7;
+            padding: 20px 24px;
+            border-radius: 8px;
+            border-left: 3px solid #d4a5a5;
+        }
+
+        .tips-title {
+            font-family: 'Georgia', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 8px;
+        }
+
+        .tips-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container,
+            .back-button,
+            .recipe-container {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .recipe-card {
+                padding: 32px 24px;
+            }
+
+            .recipe-title {
+                font-size: 26px;
+            }
+
+            .recipe-meta {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+
+            .recipe-hero {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">RecipeHub</div>
+            <div class="search-bar">
+                <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="9" r="7"></circle>
+                    <path d="M14 14l5 5"></path>
+                </svg>
+                <input type="text" placeholder="Search recipes, ingredients, cuisines...">
+            </div>
+            <button class="add-recipe-btn" onclick="window.location.href='add-recipe.html'">+Add Recipes</button>
+        </div>
+    </nav>
+
+    <!-- Back Button -->
+    <div class="back-button">
+        <a href="index.html" class="back-btn">
+            <svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Back
+        </a>
+    </div>
+
+    <!-- Recipe Hero Image -->
+    <img id="recipeHeroImage" class="recipe-hero" src="" alt="Recipe">
+
+    <!-- Recipe Content -->
+    <div class="recipe-container">
+        <div class="recipe-card">
+            <!-- Recipe Header -->
+            <div class="recipe-header">
+                <h1 class="recipe-title" id="recipeTitle"></h1>
+                <svg class="bookmark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </div>
+
+            <p class="recipe-author">By <span id="recipeAuthor"></span></p>
+            <p class="recipe-description" id="recipeDescription"></p>
+
+            <!-- Recipe Meta -->
+            <div class="recipe-meta">
+                <div class="meta-item">
+                    <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <div class="meta-label">Prep Time</div>
+                    <div class="meta-value" id="prepTime"></div>
+                </div>
+
+                <div class="meta-item">
+                    <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <div class="meta-label">Cook Time</div>
+                    <div class="meta-value" id="cookTime"></div>
+                </div>
+
+                <div class="meta-item">
+                    <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <div class="meta-label">Servings</div>
+                    <div class="meta-value" id="servings"></div>
+                </div>
+
+                <div class="meta-item">
+                    <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"></path>
+                        <line x1="6" y1="17" x2="18" y2="17"></line>
+                    </svg>
+                    <div class="meta-label">Difficulty</div>
+                    <div class="meta-value" id="difficulty"></div>
+                </div>
+
+                <div class="meta-item">
+                    <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"></path>
+                        <line x1="6" y1="17" x2="18" y2="17"></line>
+                    </svg>
+                    <div class="meta-label">Cuisine</div>
+                    <div class="meta-value" id="cuisine"></div>
+                </div>
+
+                <div class="meta-item">
+                    <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"></path>
+                        <line x1="6" y1="17" x2="18" y2="17"></line>
+                    </svg>
+                    <div class="meta-label">Difficulty</div>
+                    <div class="meta-value" id="dietary"></div>
+                </div>
+            </div>
+
+            <!-- Ingredients Section -->
+            <div class="recipe-section">
+                <h2 class="section-title">Ingredients</h2>
+                <ul class="ingredients-list" id="ingredientsList"></ul>
+            </div>
+
+            <!-- Instructions Section -->
+            <div class="recipe-section">
+                <h2 class="section-title">Instructions</h2>
+                <ol class="instructions-list" id="instructionsList"></ol>
+            </div>
+
+            <!-- Chef's Tips Section -->
+            <div class="chefs-tips" id="chefsTipsSection" style="display: none;">
+                <h3 class="tips-title">Chef's Tips</h3>
+                <p class="tips-content" id="chefsTips"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get recipe ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const recipeId = parseInt(urlParams.get('id'));
+
+        // Load recipe data
+        function loadRecipe() {
+            const recipes = JSON.parse(localStorage.getItem('recipes') || '[]');
+            const recipe = recipes.find(r => r.id === recipeId);
+
+            if (!recipe) {
+                alert('Recipe not found!');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Populate recipe details
+            document.getElementById('recipeHeroImage').src = recipe.image;
+            document.getElementById('recipeHeroImage').alt = recipe.title;
+            document.getElementById('recipeTitle').textContent = recipe.title;
+            document.getElementById('recipeAuthor').textContent = recipe.author || 'Anonymous';
+            document.getElementById('recipeDescription').textContent = recipe.description || '';
+            document.getElementById('prepTime').textContent = recipe.prepTime + ' min';
+            document.getElementById('cookTime').textContent = recipe.cookTime + ' min';
+            document.getElementById('servings').textContent = recipe.servings;
+            document.getElementById('difficulty').textContent = recipe.difficulty;
+            document.getElementById('cuisine').textContent = recipe.cuisineType || 'N/A';
+            document.getElementById('dietary').textContent = recipe.dietaryPreferences?.join(', ') || 'None';
+
+            // Populate ingredients
+            const ingredientsList = document.getElementById('ingredientsList');
+            recipe.ingredients.forEach(ingredient => {
+                const li = document.createElement('li');
+                li.textContent = ingredient;
+                ingredientsList.appendChild(li);
+            });
+
+            // Populate instructions
+            const instructionsList = document.getElementById('instructionsList');
+            recipe.instructions.forEach(instruction => {
+                const li = document.createElement('li');
+                li.textContent = instruction;
+                instructionsList.appendChild(li);
+            });
+
+            // Show chef's tips if available
+            if (recipe.chefsTips && recipe.chefsTips.trim()) {
+                document.getElementById('chefsTipsSection').style.display = 'block';
+                document.getElementById('chefsTips').textContent = recipe.chefsTips;
+            }
+        }
+
+        // Load recipe on page load
+        document.addEventListener('DOMContentLoaded', loadRecipe);
+    </script>
+</body>
+</html>
